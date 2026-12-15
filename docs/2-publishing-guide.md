@@ -13,6 +13,7 @@
 | v0.3 | 2026-11-23 | 김성재 | `coupang-wow-card.html` 신규 컴포넌트·수식어(`lng-tiles`, `lng-pending`, 히어로 제휴 로고, 표 프로모션·트리·우측 정렬, 팁 아이콘, 인라인 배지)를 6.2 클래스 사전에 추가 |
 | v0.3 | 2026-11-23 | 김성재 | ItemList 상세화 |
 | v0.4 | 2026-12-15 | Claude | `coupang-wow-card.html` v2 반영: 본문 이미지 블록(`lng-figure`) 추가, `lng-tiles` 목록 기본 여백 초기화, `lng-link` 긴 URL 줄바꿈(`overflow-wrap`) |
+| v0.5 | 2026-12-15 | Claude | `kpass-modu-card.html` 시안 v2(A안) 반영: 아티클 읽기 레이아웃(`lng-article`, 오른쪽 목차 `lng-rail`, 태블릿 현재 단원 상자 `lng-chapter`), 3줄 요약 카드형, 단원 제목 노랑 막대형(`lng-section--stack`), 카드 상세 상자, 괄호 조건 작은 글자(`lng-cond`), 모바일 표 맞춤형·카드형·목록형과 이용자 유형 이모지 추가 |
 
 ## 1. 개요
 
@@ -398,30 +399,34 @@ H2 KB국민카드 해외여행 카드 발급 바로가기
 | 레이아웃 | `lng-inner` | — | 콘텐츠 최대 폭 1040px 래퍼 |
 | 레이아웃 | `lng-footer` | `__logo`, `__nav`, `__link`, `__info`, `__top` | — |
 | 레이아웃 | `lng-brand` | `__logo`, `__divider`, `__wordmark`, `__dot` | 헤더·푸터 공용 로고·워드마크 |
-| 히어로 | `lng-hero` | `__text`, `__category`, `__title`, `__keyword`, `__lead`, `__date`, `__visual`, `__partner`, `__partner-logo`, `__partner-x` | `--recommend`, `--guide`, `--event`, `__partner-logo--kb` |
+| 히어로 | `lng-hero` | `__text`, `__category`, `__title`, `__keyword`, `__lead`, `__date`, `__visual`, `__partner`, `__partner-logo`, `__partner-x` | `--recommend`, `--guide`, `--event`, `--article`(시안 v2: 초록 그라데이션, 작은 제목, 모바일 이미지 숨김), `__partner-logo--kb`, `__date-sep`, `__date-label--text`(배지 없는 읽는시간) |
 | 히어로 | `lng-breadcrumb` | `__item`, `__current` | — |
 | 도입 | `lng-toc` | `__title`, `__list`, `__num`, `__link` | `__link--sub`(하위 항목) |
-| 도입 | `lng-summary` | `__badge`, `__title`, `__list` | — |
+| 도입 | `lng-summary` | `__badge`, `__title`, `__list`, `__icon`, `__item`, `__check` | `--card`(흰 카드), `__list--check`(체크 아이콘 목록) |
 | 도입 | `lng-intro` | — | 도입 문단 |
 | 도입 | `lng-define` | `__head`, `__icon`, `__title`, `__text` | — |
-| 도입 | `lng-overview` | — | 목차·핵심 요약 묶음 |
-| 본문 | `lng-section` | `__head`, `__num`, `__title`, `__body`, `__lead`, `__subtitle` | `--last`(하단 구분선 없음) |
+| 도입 | `lng-overview` | — | 목차·핵심 요약 묶음. `--stack`(세로 배치) |
+| 본문 | `lng-section` | `__head`, `__num`, `__title`, `__body`, `__lead`, `__subtitle` | `--last`(하단 구분선 없음), `--stack`(번호 칩 없이 노랑 막대 + 제목, 1단) |
 | 본문 | `lng-pick` | `__badge`, `__title`, `__desc`, `__grid`, `__item`, `__label`, `__visual`, `__type`, `__thumb`, `__name`, `__benefit`, `__cond`, `__spec`, `__actions`, `__note` | `--col-2`, `--col-4` |
 | 본문 | `lng-figure` | `__img` | 본문 이미지(모바일 이미지는 `<picture>`의 `<source media="(max-width: 600px)">`로 교체) |
 | 본문 | `lng-tiles` | `__item`, `__icon`, `__title`, `__desc` | 3열 아이콘 타일(모바일 1열) |
-| 본문 | `lng-table` | `__caption`, `__group`, `__cell--num`, `__cell--right`, `__cell--tint`, `__cell--pick`, `__cell--sticky`(모바일 첫 열 고정), `__cell--promo-head`/`--promo`/`--promo-end`(프로모션 열 강조), `__row--parent`/`--child`/`--child-first`/`--child-last`, `__cell--tree`, `__node`, `__node-icon`, `__child-name`, `__child-sub`, `__tag-new`, `__sub-block`, `__note-title` | `--fixed`, `--compare` |
+| 본문 | `lng-table` | `__caption`, `__group`, `__cell--num`, `__cell--right`, `__cell--tint`, `__cell--pick`, `__cell--sticky`(모바일 첫 열 고정), `__cell--promo-head`/`--promo`/`--promo-end`(프로모션 열 강조), `__row--parent`/`--child`/`--child-first`/`--child-last`, `__cell--tree`, `__node`, `__node-icon`, `__child-name`, `__child-sub`, `__tag-new`, `__sub-block`, `__note-title` | `--fixed`, `--compare`, `--fit`(모바일 가로 스크롤 없이 맞춤), `--fit-s`(5열 이상 작은 글자), `--card`(모바일에서 행을 카드로, `td`에 `data-label`), `--list`(모바일 2열 목록, `td`에 `data-label`, `__cell--even`), `__type`·`__emoji`(이용자 유형 장식 이모지), `__cell--middle` |
 | 본문 | `lng-table-wrap` | `__note`, `__source` | 가로 스크롤 래퍼. `--scroll`(모바일에서 4열 이상 표의 첫 열 고정 + 가로 스크롤) |
 | 본문 | `lng-more` | `__summary`, `__label-open`, `__label-closed`, `__icon`, `__body` | 펼침 영역 |
 | 본문 | `lng-steps` | `__item`, `__num`, `__title`, `__desc` | — |
 | 본문 | `lng-tips` | `__item`, `__title`, `__icon`, `__icon-svg` | `__item--first`, `__item--last`, `__item--icon`(아이콘 포함 가로 배치) |
-| 본문 | `lng-spec` | `__term`, `__desc` | `--box`, `--compact` |
+| 본문 | `lng-spec` | `__term`, `__desc` | `--box`, `--compact`, `--line`(구분선 행, `__term--line`·`__desc--line`) |
 | 본문 | `lng-note` | `--faq`, `--sub`, `--source` | 표 각주·출처 |
-| 상품 | `lng-card-detail` | `__head`, `__category`, `__name`, `__visual`, `__circle`, `__more`, `__body`, `__lead`, `__cta` (`__circle`: 카드 이미지 뒤 지름 150px 원, 추천형 `--lng-hero-recommend`, `__circle--guide`는 `--lng-hero-guide`. `__visual`은 높이 190px) | — |
+| 상품 | `lng-card-detail` | `__head`, `__category`, `__name`, `__visual`, `__circle`, `__more`, `__body`, `__lead`, `__cta` (`__circle`: 카드 이미지 뒤 지름 150px 원, 추천형 `--lng-hero-recommend`, `__circle--guide`는 `--lng-hero-guide`. `__visual`은 높이 190px), `__box`(시안 v2: 왼쪽 카드 이미지·오른쪽 핵심 정보 상자) | — |
 | 상품 | `lng-quick` | `__title`, `__list`, `__item`, `__visual`, `__img`, `__link` |발급 바로가기 | 
 | 상품 | `lng-service` | `__title`, `__desc`, `__item`, `__name`, `__list` | 카드별 상품 서비스 안내 |
 | FAQ  | `lng-faq` | `__item`, `__question`, `__icon`, `__answer` | — (`__icon`은 홈페이지 공통 아이콘 `/home_re/common/icons/arr-up.svg` 14×9px, 접힘 아래·펼침 위) |
-| 하단 | `lng-trust` | `__box`, `__text` | 신뢰 표기 |
-| 하단 | `lng-notice` | `__title`, `__group`, `__list`, `__item` | `__item--strong`(굵게) |
+| 하단 | `lng-trust` | `__box`, `__text` | 신뢰 표기. `--article`(본문 열 폭에 맞춤) |
+| 하단 | `lng-notice` | `__title`, `__group`, `__list`, `__item` | `__item--strong`(굵게), `--article`(본문 열 폭에 맞춤) |
+| 레이아웃 | `lng-article` | `__main`(본문 최대 720px), `__aside`(1025px 이상에서만 보임) | 카드 활용법 시안 v2 읽기 레이아웃. `lng-container--article`(본문 배경 그라데이션)과 함께 사용 |
+| 도입 | `lng-rail` | `__title`, `__list`, `__link` | 1025px 이상 오른쪽 고정 목차. 상태 `on`(현재 단원, 개발에서 스크롤 위치에 맞춰 이동) |
+| 도입 | `lng-chapter` | `__summary`, `__num`, `__text`, `__icon`, `__list`, `__link` | 601~1024px에서만 보이는 현재 단원 상자(`<details>`, 화면 위 고정) |
+| 본문 | `lng-cond` | — | 괄호 안 조건을 작은 글자로. `--block`(다음 줄에 표시) |
 | 공통 | `lng-btn` | `__arrow` | `--primary`, `--secondary`, `--dark`, `--size-lg`, `--block` |
 | 공통 | `lng-badge` | — | `--base`(기존·회색), `--add`(추가·노랑), `--white`, `--num`, `--inline`(인라인 좌측 여백) |
 | 공통 | `lng-mark`, `lng-link`, `lng-blind`, `lng-pending` | — | 형광펜, 본문 링크, 스크린리더 전용, 미확정 항목 표시 |
