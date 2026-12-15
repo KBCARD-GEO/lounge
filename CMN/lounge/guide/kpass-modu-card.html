@@ -172,7 +172,7 @@
 						</ul>
 					</div>
 				</div>
-				<!-- 개발 : 601~1024px에서만 보이는 현재 단원 상자. 스크롤 위치에 맞춰 __num·__text를 현재 단원으로 바꾸고, 목록 링크를 누르면 상자를 닫아 주세요 -->
+				<!-- 601~1024px에서만 보이는 현재 단원 상자. 단원 번호·제목 바꾸기는 ../js/lounge.js -->
 				<details class="lng-chapter">
 					<summary class="lng-chapter__summary"><span class="lng-chapter__num">01</span><span class="lng-chapter__text">K-패스에서 무엇이 바뀌었나요?</span><svg class="lng-chapter__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
 					<ol class="lng-chapter__list">
@@ -791,7 +791,7 @@
 				<!-- 05 FAQ : e -->
 				</article>
 				<aside class="lng-article__aside" aria-label="이 글의 목차">
-					<!-- 개발 : 1025px 이상에서만 보이는 오른쪽 목차. 스크롤 위치에 맞는 링크에 on 클래스를 옮겨 주세요(처음에는 01) -->
+					<!-- 1025px 이상에서만 보이는 오른쪽 목차. 읽는 단원 표시(on)는 ../js/lounge.js -->
 					<nav class="lng-rail" aria-label="목차">
 						<p class="lng-rail__title">이 글의 목차</p>
 						<ol class="lng-rail__list">
@@ -885,5 +885,6 @@
 		<!-- 푸터 : e -->
 	</div>
 	<!-- wrap : e -->
+	<script src="../js/lounge.js"></script>
 </body>
 </html>
