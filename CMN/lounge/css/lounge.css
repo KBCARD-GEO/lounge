@@ -2531,6 +2531,27 @@ body {
     gap: var(--lng-space-16);
 }
 
+/* 도입 문단: 첫 질문을 제목처럼 크게 */
+.lng-intro--article {
+    padding-top: var(--lng-space-48);
+}
+
+.lng-intro__question {
+    display: block;
+    margin-bottom: var(--lng-space-12);
+    font-family: var(--lng-font-display);
+    font-size: 1.375rem;
+    font-weight: var(--lng-fw-bold);
+    line-height: 1.45;
+    letter-spacing: -.02em;
+    color: var(--lng-ink);
+    text-wrap: balance;
+}
+
+.lng-intro__br {
+    display: none;
+}
+
 /* 3줄 요약: 흰 카드 + 초록 아이콘·체크 */
 .lng-summary--card {
     flex: none;
@@ -2885,6 +2906,14 @@ body {
 
     .lng-summary--card {
         padding: var(--lng-space-20) var(--lng-space-18);
+    }
+
+    .lng-intro__question {
+        font-size: 1.25rem;
+    }
+
+    .lng-intro__br {
+        display: inline;
     }
 
     .lng-summary__list--check {

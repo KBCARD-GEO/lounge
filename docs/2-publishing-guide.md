@@ -15,6 +15,7 @@
 | v0.4 | 2026-12-15 | Claude | `coupang-wow-card.html` v2 반영: 본문 이미지 블록(`lng-figure`) 추가, `lng-tiles` 목록 기본 여백 초기화, `lng-link` 긴 URL 줄바꿈(`overflow-wrap`) |
 | v0.5 | 2026-12-15 | Claude | `kpass-modu-card.html` 시안 v2(A안) 반영: 아티클 읽기 레이아웃(`lng-article`, 오른쪽 목차 `lng-rail`, 태블릿 현재 단원 상자 `lng-chapter`), 3줄 요약 카드형, 단원 제목 노랑 막대형(`lng-section--stack`), 카드 상세 상자, 괄호 조건 작은 글자(`lng-cond`), 모바일 표 맞춤형·카드형·목록형과 이용자 유형 이모지 추가 |
 | v0.6 | 2026-12-15 | Claude | 시안 v2 아티클 본문 서체 Pretendard 허용(8.3, 체크리스트), 토큰 `--lng-font-article` 추가 |
+| v0.7 | 2026-12-15 | Claude | 도입 문단 첫 질문 강조(`lng-intro__question`, `__br`, `--article`) 추가 |
 
 ## 1. 개요
 
@@ -404,7 +405,7 @@ H2 KB국민카드 해외여행 카드 발급 바로가기
 | 히어로 | `lng-breadcrumb` | `__item`, `__current` | — |
 | 도입 | `lng-toc` | `__title`, `__list`, `__num`, `__link` | `__link--sub`(하위 항목) |
 | 도입 | `lng-summary` | `__badge`, `__title`, `__list`, `__icon`, `__item`, `__check` | `--card`(흰 카드), `__list--check`(체크 아이콘 목록) |
-| 도입 | `lng-intro` | — | 도입 문단 |
+| 도입 | `lng-intro` | `__question`(첫 질문을 제목처럼 크게), `__br`(모바일에서만 줄바꿈) | 도입 문단. `--article`(위 여백 48px) |
 | 도입 | `lng-define` | `__head`, `__icon`, `__title`, `__text` | — |
 | 도입 | `lng-overview` | — | 목차·핵심 요약 묶음. `--stack`(세로 배치) |
 | 본문 | `lng-section` | `__head`, `__num`, `__title`, `__body`, `__lead`, `__subtitle` | `--last`(하단 구분선 없음), `--stack`(번호 칩 없이 노랑 막대 + 제목, 1단) |
