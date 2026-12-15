@@ -14,6 +14,7 @@
 | v0.3 | 2026-11-23 | 김성재 | ItemList 상세화 |
 | v0.4 | 2026-12-15 | Claude | `coupang-wow-card.html` v2 반영: 본문 이미지 블록(`lng-figure`) 추가, `lng-tiles` 목록 기본 여백 초기화, `lng-link` 긴 URL 줄바꿈(`overflow-wrap`) |
 | v0.5 | 2026-12-15 | Claude | `kpass-modu-card.html` 시안 v2(A안) 반영: 아티클 읽기 레이아웃(`lng-article`, 오른쪽 목차 `lng-rail`, 태블릿 현재 단원 상자 `lng-chapter`), 3줄 요약 카드형, 단원 제목 노랑 막대형(`lng-section--stack`), 카드 상세 상자, 괄호 조건 작은 글자(`lng-cond`), 모바일 표 맞춤형·카드형·목록형과 이용자 유형 이모지 추가 |
+| v0.6 | 2026-12-15 | Claude | 시안 v2 아티클 본문 서체 Pretendard 허용(8.3, 체크리스트), 토큰 `--lng-font-article` 추가 |
 
 ## 1. 개요
 
@@ -558,6 +559,7 @@ H2 KB국민카드 해외여행 카드 발급 바로가기
 - 본문체: `KBFGTextL_subset`, `KBFGTextB_subset`
 - 제목체 Medium 파일을 700으로(굵기 합성 방지), 본문체는 Light(400)와 Bold(700) 2종만 선언하고 사용한다.
 - Google Fonts 외부 로드는 사용하지 않으며, 대체 서체는 토큰(`--lng-font-*`)의 시스템 서체 목록을 따른다.
+- 예외: 시안 v2 아티클 레이아웃(`lng-article`) 페이지는 문단·목록·표 본문을 Pretendard(`--lng-font-article`)로 표시한다. 제목(h1~h3)은 KB금융체를 유지한다. Pretendard는 `<head>`에서 `lounge.css` 바로 앞에 `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">`로 불러온다(SIL OFL 무료 서체). 운영 반영 시 외부 CDN 대신 KB 서버 경로로 바꿀 수 있다.
 - 서브셋에 없는 문자(© – — −)는 대체 서체로 표시되므로, 신규 콘텐츠에서는 가급적 사용을 피하거나 서브셋 갱신 시 추가한다.
 
 ## 9. 준법·접근성
@@ -667,7 +669,7 @@ GEO 제작사 납품물과 변환 결과물은 아래 항목을 모두 충족해
 - [ ] 모든 표에 `<caption>`·`scope`가 있음
 - [ ] 영역별 `: s` / `: e` 주석과 Tab 들여쓰기가 적용됨
 - [ ] W3C HTML 검사기 오류 0건임
-- [ ] 외부 폰트(Google Fonts 등)를 불러오지 않고, KB금융체는 `lounge.css`의 `@font-face`로만 적용됨
+- [ ] 외부 폰트(Google Fonts 등)를 불러오지 않고, KB금융체는 `lounge.css`의 `@font-face`로만 적용됨(예외: 아티클 페이지의 Pretendard, 8.3 참고)
 - [ ] 서브셋 폰트에 없는 문자(© – — −)를 본문에 새로 쓰지 않음
 - [ ] 납품 패키지를 로컬에서 열었을 때 CSS는 상대 경로, 웹폰트는 `lounge.css`의 절대 경로(`https://card.kbcard.com/CMN/common/fonts/...`)로 정상 로드됨
 
