@@ -12,13 +12,13 @@
 | v0.2 | 2026-11-23 | 김성재 | 문서 목적, 이벤트 경로(`events`), `lounge.css` 단일 구조, 카드 이미지 회전(`--rotate`), 웹폰트 굵기·절대 경로, JSON-LD HTML entity(`&middot;`) 기준 통일 |
 | v0.3 | 2026-11-23 | 김성재 | `coupang-wow-card.html` 신규 컴포넌트·수식어(`lng-tiles`, `lng-pending`, 히어로 제휴 로고, 표 프로모션·트리·우측 정렬, 팁 아이콘, 인라인 배지)를 6.2 클래스 사전에 추가 |
 | v0.3 | 2026-11-23 | 김성재 | ItemList 상세화 |
-| v0.4 | 2026-12-15 | Claude | `coupang-wow-card.html` v2 반영: 본문 이미지 블록(`lng-figure`) 추가, `lng-tiles` 목록 기본 여백 초기화, `lng-link` 긴 URL 줄바꿈(`overflow-wrap`) |
-| v0.5 | 2026-12-15 | Claude | `kpass-modu-card.html` 시안 v2(A안) 반영: 아티클 읽기 레이아웃(`lng-article`, 오른쪽 목차 `lng-rail`, 태블릿 현재 단원 상자 `lng-chapter`), 3줄 요약 카드형, 단원 제목 노랑 막대형(`lng-section--stack`), 카드 상세 상자, 괄호 조건 작은 글자(`lng-cond`), 모바일 표 맞춤형·카드형·목록형과 이용자 유형 이모지 추가 |
-| v0.6 | 2026-12-15 | Claude | 시안 v2 아티클 본문 서체 Pretendard 허용(8.3, 체크리스트), 토큰 `--lng-font-article` 추가 |
-| v0.7 | 2026-12-15 | Claude | 도입 문단 첫 질문 강조(`lng-intro__question`, `__br`, `--article`) 추가 |
-| v0.8 | 2026-12-15 | Claude | 공통 스크립트 `CMN/lounge/js/lounge.js` 추가: 아티클 목차(`lng-rail`)·현재 단원 상자(`lng-chapter`)에 읽는 단원 표시(본문은 정적 HTML 유지, 스크립트 없이도 목차 링크 동작) |
-| v0.9 | 2026-12-16 | Claude | `lng-hero--article` 시안 v2 히어로 가독성 반영(601px 이상: 제목 줄간격 1.45, 리드·날짜 간격 확대, 일러스트 위치 보정·오른쪽 정렬) |
-| v0.10 | 2026-12-16 | Claude | 시안 v2(12.16) 표 세로 가운데 정렬 반영, `lng-table__pick--hang`(체크 아이콘을 금액 왼쪽 밖에 두어 금액 가운데 정렬, 601px 이상) 추가, 아티클 본문 서체 규칙에서 제목 안 `span` 제외 |
+| v0.4 | 2026-12-15 | 김승연 | `coupang-wow-card.html` v2 반영: 본문 이미지 블록(`lng-figure`) 추가, `lng-tiles` 목록 기본 여백 초기화, `lng-link` 긴 URL 줄바꿈(`overflow-wrap`) |
+| v0.5 | 2026-12-15 | 김승연 | `kpass-modu-card.html` 시안 v2(A안) 반영: 아티클 읽기 레이아웃(`lng-article`, 오른쪽 목차 `lng-rail`, 태블릿 현재 단원 상자 `lng-chapter`), 3줄 요약 카드형, 단원 제목 노랑 막대형(`lng-section--stack`), 카드 상세 상자, 괄호 조건 작은 글자(`lng-cond`), 모바일 표 맞춤형·카드형·목록형과 이용자 유형 이모지 추가 |
+| v0.6 | 2026-12-15 | 김승연 | 시안 v2 아티클 본문 서체 Pretendard 허용(8.3, 체크리스트), 토큰 `--lng-font-article` 추가 |
+| v0.7 | 2026-12-15 | 김승연 | 도입 문단 첫 질문 강조(`lng-intro__question`, `__br`, `--article`) 추가 |
+| v0.8 | 2026-12-15 | 김승연 | 공통 스크립트 `CMN/lounge/js/lounge.js` 추가: 아티클 목차(`lng-rail`)·현재 단원 상자(`lng-chapter`)에 읽는 단원 표시(본문은 정적 HTML 유지, 스크립트 없이도 목차 링크 동작) |
+| v0.9 | 2026-12-16 | 김승연 | `lng-hero--article` 시안 v2 히어로 가독성 반영(601px 이상: 제목 줄간격 1.45, 리드·날짜 간격 확대, 일러스트 위치 보정·오른쪽 정렬) |
+| v0.10 | 2026-12-16 | 김승연 | 시안 v2(12.16) 표 세로 가운데 정렬 반영, `lng-table__pick--hang`(체크 아이콘을 금액 왼쪽 밖에 두어 금액 가운데 정렬, 601px 이상) 추가, 아티클 본문 서체 규칙에서 제목 안 `span` 제외 |
 | v0.11 | 2026-12-16 | 김성재 | 4.1 구조화 데이터(JSON-LD)에서 BreadcrumbList 표기 방식 수정 및 클로드 디자인 시스템의 수정사항을 css에 반영할 수 있도록 변경|
 
 ## 1. 개요
