@@ -19,6 +19,7 @@
 | v0.8 | 2026-12-15 | Claude | 공통 스크립트 `CMN/lounge/js/lounge.js` 추가: 아티클 목차(`lng-rail`)·현재 단원 상자(`lng-chapter`)에 읽는 단원 표시(본문은 정적 HTML 유지, 스크립트 없이도 목차 링크 동작) |
 | v0.9 | 2026-12-16 | Claude | `lng-hero--article` 시안 v2 히어로 가독성 반영(601px 이상: 제목 줄간격 1.45, 리드·날짜 간격 확대, 일러스트 위치 보정·오른쪽 정렬) |
 | v0.10 | 2026-12-16 | Claude | 시안 v2(12.16) 표 세로 가운데 정렬 반영, `lng-table__pick--hang`(체크 아이콘을 금액 왼쪽 밖에 두어 금액 가운데 정렬, 601px 이상) 추가, 아티클 본문 서체 규칙에서 제목 안 `span` 제외 |
+| v0.11 | 2026-12-16 | 김성재 | 4.1 구조화 데이터(JSON-LD)에서 BreadcrumbList 표기 방식 수정 및 클로드 디자인 시스템의 수정사항을 css에 반영할 수 있도록 변경|
 
 ## 1. 개요
 
@@ -219,8 +220,11 @@ HTML, CSS, URL 배포 형식, JSON-LD, 접근성 구현 등의 퍼블리싱 요�
    - `publisher` → `https://card.kbcard.com/#organization`
    - `breadcrumb`, `primaryImageOfPage`, `mainEntity` 연결
 2. `BreadcrumbList` → `{URL}#breadcrumb`
-   - 4단계: 카드라운지 > 메뉴 > 하위 분류 > 콘텐츠 제목
-   - 미오픈 단계(카드라운지, 카드 상품, 카드 활용법, 여행 등)는 `item` 없이 `name`만 둔다.
+   - 3단계: 카드라운지 > 메뉴 > 콘텐츠 제목
+   - name과 item 키를 별도로 설정하는 대신 "item": {"@id": "https://card.kbcard.com/...", "name": "각 단계별 메뉴명 또는 콘텐츠 제목"} 형식을 사용한다.
+   - 미오픈 메뉴(카드라운지, 카드 상품, 카드 활용법, 여행 등)는 url에 해당하는 html 파일이 없어도 2.1에서 정의한 URL을 아래처럼 @id로 사용한다.
+     - "item": {"@id": "https://card.kbcard.com/CMN/lounge/main.html", "name": "카드라운지"}   
+     - "item": {"@id": "https://card.kbcard.com/CMN/lounge/guide.html", "name": "카드 활용법"}   
 3. `Article` → `{URL}#article`
    - `image`는 추천 카드 `ImageObject` 전체
    - `author`, `publisher`는 `#organization` 참조
@@ -306,7 +310,7 @@ H2 KB국민카드 해외여행 카드 발급 바로가기
 
 색·타이포·여백 등 디자인 값은 [디자인 시스템 '카드라운지'](https://claude.ai/artifact/WRQiRVB6m1SHLmvFcCnmjK)를 단일 기준으로 하며, `lounge.css`의 `:root` 토큰은 그 값을 구현하였다.
 본 장은 퍼블리싱에 필요한 요약이며, 값이 다르면 디자인 시스템을 따른다.
-본 퍼블리싱 가이드는 CSS를 수정하지 않고 참조만 한다.
+클로드 디자인 시스템에서 토큰, 색, 타이포 위계, 폰트 등이 변경되면 그에 맞게 CSS를 수정한다.
 
 ```css
 :root {
