@@ -1111,8 +1111,8 @@ body {
 
 .lng-section__lead {
     margin: 0;
-    font-size: var(--lng-fs-lead);
-    line-height: var(--lng-lh-normal);
+    font-size: var(--lng-fs-body);
+    line-height: var(--lng-lh-relaxed);
 }
 
 .lng-section__text {
