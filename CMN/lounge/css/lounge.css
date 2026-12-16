@@ -1111,8 +1111,8 @@ body {
 
 .lng-section__lead {
     margin: 0;
-    font-size: var(--lng-fs-body);
-    line-height: var(--lng-lh-relaxed);
+    font-size: var(--lng-fs-lead);
+    line-height: var(--lng-lh-normal);
 }
 
 .lng-section__text {
@@ -1224,6 +1224,7 @@ body {
     align-self: flex-start;
     display: flex;
     align-items: center;
+    column-gap: .25em;
     min-height: 52px;
     box-sizing: border-box;
     margin-top: var(--lng-space-20);
@@ -1729,6 +1730,19 @@ body {
 .lng-table__sub--head {
     font-weight: var(--lng-fw-regular);
 }
+
+/* 아티클 본문 크기 통일(2026-12-16 결정): 단원 안 문단·목록·단계·FAQ 답변·정의 박스를 도입 문단과 같은 18px로 */
+.lng-article__main :is(.lng-section__text, .lng-define__text, .lng-steps__item, .lng-faq__answer, .lng-list > li) {
+    font-size: var(--lng-fs-lead);
+    line-height: 1.75;
+}
+
+/* 환급 예시 표 열 너비(모바일에서 바꾸려고 HTML style 대신 CSS로 지정) */
+.lng-table--fit-s .lng-table__col-1 { width: 16%; }
+.lng-table--fit-s .lng-table__col-2 { width: 28%; }
+.lng-table--fit-s .lng-table__col-3 { width: 6%; }
+.lng-table--fit-s .lng-table__col-4 { width: 28%; }
+.lng-table--fit-s .lng-table__col-5 { width: 22%; }
 
 .lng-table__cell--center {
     text-align: center;
@@ -3181,8 +3195,98 @@ body {
 
     .lng-table--fit-s .lng-table__float-label,
     .lng-table--fit .lng-table__span-label {
-        font-size: var(--lng-fs-label);
+        font-size: .8125rem;
         letter-spacing: -.02em;
+    }
+
+    .lng-table--fit .lng-table__cell--group {
+        font-size: .8125rem;
+    }
+
+    /* 환급 예시 표(시안 v2 모바일 12.16): 가운데 열 넓히고 VS 칩 축소, 점선 상자·괄호를 열 경계에 맞춤 */
+    .lng-table--fit-s .lng-table__col-1 { width: 20%; }
+    .lng-table--fit-s .lng-table__col-2 { width: 25%; }
+    .lng-table--fit-s .lng-table__col-3 { width: 8%; }
+    .lng-table--fit-s .lng-table__col-4 { width: 26%; }
+    .lng-table--fit-s .lng-table__col-5 { width: 21%; }
+
+    .lng-table--fit-s tbody td {
+        white-space: nowrap;
+    }
+
+    .lng-table--fit-s th:nth-child(3),
+    .lng-table--fit-s td:nth-child(3) {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .lng-table--fit-s .lng-table__vs {
+        width: 26px;
+        height: 18px;
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+
+    .lng-table--fit-s .lng-table__sub {
+        font-size: var(--lng-fs-label);
+    }
+
+    .lng-table--fit-s .lng-table__pick {
+        gap: 3px;
+    }
+
+    .lng-table--fit-s tbody .lng-table__check {
+        width: 14px;
+        height: 14px;
+    }
+
+    .lng-table--fit-s .lng-table__box--left::after,
+    .lng-table--fit-s .lng-table__brace--start::after {
+        left: 0;
+    }
+
+    .lng-table--fit-s .lng-table__box--right::after,
+    .lng-table--fit-s .lng-table__brace--end::after {
+        right: 0;
+    }
+
+    .lng-table--fit-s .lng-table__box--top::after {
+        top: 0;
+    }
+
+    .lng-table--fit-s .lng-table__box--bottom::after {
+        bottom: 0;
+    }
+
+    /* 기준금액 표 위 '정액제(수도권 기준)' 묶음 제목: 두 열 경계 가운데에 고정해 화면 밖으로 넘치지 않게 */
+    .lng-table--fit .lng-table__cell--group-end {
+        position: relative;
+        overflow: visible;
+    }
+
+    .lng-table--fit .lng-table__span-label {
+        position: absolute;
+        bottom: 20px;
+        left: 100%;
+        z-index: 2;
+        transform: translateX(-50%);
+    }
+
+    /* 카드 발급 버튼 2줄(시안 v2 모바일 12.16): 문구 그대로, 질문 / 행동으로 나눔 */
+    .lng-card-detail__cta {
+        align-self: stretch;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: var(--lng-space-12) var(--lng-space-20);
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    .lng-card-detail__cta-q {
+        font-size: var(--lng-fs-caption);
+        font-weight: var(--lng-fw-regular);
+        color: var(--lng-text-body);
     }
 
     /* 표: 행을 카드로 */
