@@ -2832,6 +2832,31 @@ body {
     box-sizing: border-box;
 }
 
+/* 히어로 가독성(시안 v2 2026.12.16): PC·태블릿만 */
+@media (min-width: 601px) {
+    .lng-hero--article .lng-breadcrumb {
+        margin-bottom: var(--lng-space-24);
+    }
+
+    .lng-hero--article .lng-hero__title {
+        line-height: 1.45;
+        letter-spacing: -.02em;
+    }
+
+    .lng-hero--article .lng-hero__lead {
+        margin-top: 22px;
+        line-height: 1.6;
+    }
+
+    .lng-hero--article .lng-hero__date {
+        margin-top: var(--lng-space-20);
+    }
+
+    .lng-hero--article .lng-hero__visual {
+        margin-top: -20px;
+    }
+}
+
 @media (min-width: 601px) and (max-width: 1024px) {
     .lng-chapter {
         display: block;
@@ -2876,7 +2901,7 @@ body {
     .lng-hero--article .lng-hero__visual {
         flex: 0 0 224px;
         max-width: 224px;
-        margin: 0 auto;
+        margin: -20px 0 0 auto;
     }
 
     .lng-trust--article,

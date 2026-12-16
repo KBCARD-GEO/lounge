@@ -17,6 +17,7 @@
 | v0.6 | 2026-12-15 | Claude | 시안 v2 아티클 본문 서체 Pretendard 허용(8.3, 체크리스트), 토큰 `--lng-font-article` 추가 |
 | v0.7 | 2026-12-15 | Claude | 도입 문단 첫 질문 강조(`lng-intro__question`, `__br`, `--article`) 추가 |
 | v0.8 | 2026-12-15 | Claude | 공통 스크립트 `CMN/lounge/js/lounge.js` 추가: 아티클 목차(`lng-rail`)·현재 단원 상자(`lng-chapter`)에 읽는 단원 표시(본문은 정적 HTML 유지, 스크립트 없이도 목차 링크 동작) |
+| v0.9 | 2026-12-16 | Claude | `lng-hero--article` 시안 v2 히어로 가독성 반영(601px 이상: 제목 줄간격 1.45, 리드·날짜 간격 확대, 일러스트 위치 보정·오른쪽 정렬) |
 
 ## 1. 개요
 
