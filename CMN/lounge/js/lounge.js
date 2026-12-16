@@ -6,15 +6,18 @@
         return;
     }
 
+    var chapter = document.querySelector('.lng-chapter');
     var sections = [];
     for (var i = 0; i < links.length; i++) {
-        var target = document.getElementById(links[i].getAttribute('href').slice(1));
+        var href = links[i].getAttribute('href');
+        var target = document.getElementById(href.slice(1));
+        // 번호는 현재 단원 상자 목록에 적힌 값을 따름(번호 없는 하위 항목은 빈 값)
+        var listNum = chapter && chapter.querySelector('.lng-chapter__link[href="' + href + '"] .lng-chapter__num');
         if (target) {
-            sections.push({ link: links[i], el: target, num: ('0' + (i + 1)).slice(-2), text: links[i].textContent });
+            sections.push({ link: links[i], el: target, num: listNum ? listNum.textContent : ('0' + (i + 1)).slice(-2), text: links[i].textContent });
         }
     }
 
-    var chapter = document.querySelector('.lng-chapter');
     var chapterNum = chapter && chapter.querySelector('.lng-chapter__summary .lng-chapter__num');
     var chapterText = chapter && chapter.querySelector('.lng-chapter__text');
     var current = null;
