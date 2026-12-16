@@ -19,6 +19,7 @@
 | v0.8 | 2026-12-15 | Claude | 공통 스크립트 `CMN/lounge/js/lounge.js` 추가: 아티클 목차(`lng-rail`)·현재 단원 상자(`lng-chapter`)에 읽는 단원 표시(본문은 정적 HTML 유지, 스크립트 없이도 목차 링크 동작) |
 | v0.9 | 2026-12-16 | Claude | `lng-hero--article` 시안 v2 히어로 가독성 반영(601px 이상: 제목 줄간격 1.45, 리드·날짜 간격 확대, 일러스트 위치 보정·오른쪽 정렬) |
 | v0.10 | 2026-12-16 | Claude | 시안 v2(12.16) 표 세로 가운데 정렬 반영, `lng-table__pick--hang`(체크 아이콘을 금액 왼쪽 밖에 두어 금액 가운데 정렬, 601px 이상) 추가, 아티클 본문 서체 규칙에서 제목 안 `span` 제외 |
+| v0.11 | 2026-12-16 | Claude | Pretendard를 `lounge.css` `@font-face`(400·700 서브셋, jsdelivr 버전 고정 경로)로 선언하고 HTML 외부 글꼴 링크 제거(8.3) |
 
 ## 1. 개요
 
@@ -563,7 +564,7 @@ H2 KB국민카드 해외여행 카드 발급 바로가기
 - 본문체: `KBFGTextL_subset`, `KBFGTextB_subset`
 - 제목체 Medium 파일을 700으로(굵기 합성 방지), 본문체는 Light(400)와 Bold(700) 2종만 선언하고 사용한다.
 - Google Fonts 외부 로드는 사용하지 않으며, 대체 서체는 토큰(`--lng-font-*`)의 시스템 서체 목록을 따른다.
-- 예외: 시안 v2 아티클 레이아웃(`lng-article`) 페이지는 문단·목록·표 본문을 Pretendard(`--lng-font-article`)로 표시한다. 제목(h1~h3)은 KB금융체를 유지한다. Pretendard는 `<head>`에서 `lounge.css` 바로 앞에 `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">`로 불러온다(SIL OFL 무료 서체). 운영 반영 시 외부 CDN 대신 KB 서버 경로로 바꿀 수 있다.
+- 예외: 시안 v2 아티클 레이아웃(`lng-article`) 페이지는 문단·목록·표 본문을 Pretendard(`--lng-font-article`)로 표시한다. 제목(h1~h3)은 KB금융체를 유지한다. Pretendard도 KB금융체처럼 `lounge.css`의 `@font-face`로 선언하며, Regular(400)·Bold(700) 서브셋 2종만 jsdelivr 버전 고정 경로(`https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/...`)로 참조한다(SIL OFL 무료 서체). HTML에서 글꼴 CSS를 따로 불러오지 않는다. 운영 반영 전 외부 CDN 허용 여부를 보안 담당과 확인한다.
 - 서브셋에 없는 문자(© – — −)는 대체 서체로 표시되므로, 신규 콘텐츠에서는 가급적 사용을 피하거나 서브셋 갱신 시 추가한다.
 
 ## 9. 준법·접근성
