@@ -1,4 +1,29 @@
 /* 카드라운지 공통 스크립트 */
+/* 읽기 진행 바: 페이지를 스크롤한 비율만큼 lng-progress__bar를 채움 */
+(function () {
+    var bar = document.querySelector('.lng-progress__bar');
+    if (!bar) {
+        return;
+    }
+
+    var ticking = false;
+    function update() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? Math.min(window.pageYOffset / max, 1) : 0;
+        bar.style.transform = 'scaleX(' + ratio + ')';
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+        }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+})();
+
 /* 아티클 목차: 읽고 있는 단원을 오른쪽 목차(lng-rail)와 현재 단원 상자(lng-chapter)에 표시 */
 (function () {
     var links = document.querySelectorAll('.lng-rail__link');
