@@ -2582,6 +2582,25 @@ body {
     display: none;
 }
 
+/* 읽기 진행 바: 헤더 아래 노랑 3px, 스크롤한 만큼 채움(lounge.js가 scaleX 지정) */
+.lng-progress {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    pointer-events: none;
+}
+
+.lng-progress__bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--lng-yellow-500);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
 /* 3줄 요약: 흰 카드 + 초록 아이콘·체크 */
 .lng-summary--card {
     flex: none;
