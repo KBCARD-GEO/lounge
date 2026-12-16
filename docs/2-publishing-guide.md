@@ -18,6 +18,7 @@
 | v0.7 | 2026-12-15 | Claude | 도입 문단 첫 질문 강조(`lng-intro__question`, `__br`, `--article`) 추가 |
 | v0.8 | 2026-12-15 | Claude | 공통 스크립트 `CMN/lounge/js/lounge.js` 추가: 아티클 목차(`lng-rail`)·현재 단원 상자(`lng-chapter`)에 읽는 단원 표시(본문은 정적 HTML 유지, 스크립트 없이도 목차 링크 동작) |
 | v0.9 | 2026-12-16 | Claude | `lng-hero--article` 시안 v2 히어로 가독성 반영(601px 이상: 제목 줄간격 1.45, 리드·날짜 간격 확대, 일러스트 위치 보정·오른쪽 정렬) |
+| v0.10 | 2026-12-16 | Claude | 시안 v2(12.16) 표 세로 가운데 정렬 반영, `lng-table__pick--hang`(체크 아이콘을 금액 왼쪽 밖에 두어 금액 가운데 정렬, 601px 이상) 추가, 아티클 본문 서체 규칙에서 제목 안 `span` 제외 |
 
 ## 1. 개요
 
@@ -414,7 +415,7 @@ H2 KB국민카드 해외여행 카드 발급 바로가기
 | 본문 | `lng-pick` | `__badge`, `__title`, `__desc`, `__grid`, `__item`, `__label`, `__visual`, `__type`, `__thumb`, `__name`, `__benefit`, `__cond`, `__spec`, `__actions`, `__note` | `--col-2`, `--col-4` |
 | 본문 | `lng-figure` | `__img` | 본문 이미지(모바일 이미지는 `<picture>`의 `<source media="(max-width: 600px)">`로 교체) |
 | 본문 | `lng-tiles` | `__item`, `__icon`, `__title`, `__desc` | 3열 아이콘 타일(모바일 1열) |
-| 본문 | `lng-table` | `__caption`, `__group`, `__cell--num`, `__cell--right`, `__cell--tint`, `__cell--pick`, `__cell--sticky`(모바일 첫 열 고정), `__cell--promo-head`/`--promo`/`--promo-end`(프로모션 열 강조), `__row--parent`/`--child`/`--child-first`/`--child-last`, `__cell--tree`, `__node`, `__node-icon`, `__child-name`, `__child-sub`, `__tag-new`, `__sub-block`, `__note-title` | `--fixed`, `--compare`, `--fit`(모바일 가로 스크롤 없이 맞춤), `--fit-s`(5열 이상 작은 글자), `--card`(모바일에서 행을 카드로, `td`에 `data-label`), `--list`(모바일 2열 목록, `td`에 `data-label`, `__cell--even`), `__type`·`__emoji`(이용자 유형 장식 이모지), `__cell--middle` |
+| 본문 | `lng-table` | `__caption`, `__group`, `__cell--num`, `__cell--right`, `__cell--tint`, `__cell--pick`, `__cell--sticky`(모바일 첫 열 고정), `__cell--promo-head`/`--promo`/`--promo-end`(프로모션 열 강조), `__row--parent`/`--child`/`--child-first`/`--child-last`, `__cell--tree`, `__node`, `__node-icon`, `__child-name`, `__child-sub`, `__tag-new`, `__sub-block`, `__note-title` | `--fixed`, `--compare`, `--fit`(모바일 가로 스크롤 없이 맞춤), `--fit-s`(5열 이상 작은 글자), `--card`(모바일에서 행을 카드로, `td`에 `data-label`), `--list`(모바일 2열 목록, `td`에 `data-label`, `__cell--even`), `__type`·`__emoji`(이용자 유형 장식 이모지), `__cell--middle`, `__pick--hang`(체크 아이콘이 자리를 차지하지 않음) |
 | 본문 | `lng-table-wrap` | `__note`, `__source` | 가로 스크롤 래퍼. `--scroll`(모바일에서 4열 이상 표의 첫 열 고정 + 가로 스크롤) |
 | 본문 | `lng-more` | `__summary`, `__label-open`, `__label-closed`, `__icon`, `__body` | 펼침 영역 |
 | 본문 | `lng-steps` | `__item`, `__num`, `__title`, `__desc` | — |
