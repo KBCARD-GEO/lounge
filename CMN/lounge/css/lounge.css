@@ -32,23 +32,6 @@
     font-display: swap;
     src: local('KB금융 본문체 Bold'), url('https://card.kbcard.com/CMN/common/fonts/KBFGTextB_subset.woff2') format('woff2'), url('https://card.kbcard.com/CMN/common/fonts/KBFGTextB_subset.woff') format('woff');
 }
-/* Pretendard Regular - 아티클(시안 v2) 본문 400. 외부 CDN(jsdelivr) 버전 고정 경로 */
-@font-face {
-    font-family: 'Pretendard';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: local('Pretendard Regular'), url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Regular.subset.woff2') format('woff2'), url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff-subset/Pretendard-Regular.subset.woff') format('woff');
-}
-
-/* Pretendard Bold - 아티클(시안 v2) 본문 700 */
-@font-face {
-    font-family: 'Pretendard';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: local('Pretendard Bold'), url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2') format('woff2'), url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff-subset/Pretendard-Bold.subset.woff') format('woff');
-}
 /* 폰트 : e */
 
 /* 토큰 : s */
@@ -110,7 +93,7 @@
     /* 서체 */
     --lng-font-display: 'KBFGDisplay', 'KBFG Display', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
     --lng-font-text: 'KBFGText', 'KBFG Text', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    --lng-font-article: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; /* 아티클(시안 v2) 본문 */
+    --lng-font-article: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; /* 아티클(시안 v2) 본문 */
 
     /* 타이포 위계(굵기 400·700만) */
     --lng-fs-display: clamp(1.875rem, 4vw, 2.625rem); /* 42px, 모바일 30px - 히어로 h1 */
@@ -2496,6 +2479,7 @@ body {
 }
 
 /* 본문 글자: 시안 v2처럼 문단·목록·표는 Pretendard, 제목(h1~h3)은 안쪽 글자까지 KB금융체 유지 */
+/* Pretendard는 페이지 <head>에서 lounge.css보다 먼저 불러온다(가이드 8.3) */
 :where(.lng-article__main, .lng-trust--article, .lng-notice--article, .lng-hero--article .lng-hero__text) :is(p, li, td, th, dd, dt, summary, a) {
     font-family: var(--lng-font-article);
 }
@@ -2580,25 +2564,6 @@ body {
 
 .lng-intro__br {
     display: none;
-}
-
-/* 읽기 진행 바: 헤더 아래 노랑 3px, 스크롤한 만큼 채움(lounge.js가 scaleX 지정) */
-.lng-progress {
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 3px;
-    pointer-events: none;
-}
-
-.lng-progress__bar {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--lng-yellow-500);
-    transform: scaleX(0);
-    transform-origin: left center;
 }
 
 /* 3줄 요약: 흰 카드 + 초록 아이콘·체크 */
@@ -2847,29 +2812,6 @@ body {
     border-top: 1px solid #e6e9ed;
 }
 
-/* 카드 혜택 목록: 작은 회색 점 */
-.lng-list--dot {
-    gap: var(--lng-space-12);
-    padding-left: 0;
-    list-style: none;
-}
-
-:where(.lng-list--dot) li {
-    position: relative;
-    padding-left: 15px;
-}
-
-:where(.lng-list--dot) li::before {
-    position: absolute;
-    top: 12px;
-    left: 0;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--lng-text-muted);
-    content: "";
-}
-
 /* 괄호 안 조건: 작은 글자 */
 .lng-cond {
     font-size: .86em;
@@ -2881,39 +2823,6 @@ body {
     display: block;
     margin-top: var(--lng-space-2);
     line-height: 1.55;
-}
-
-/* 표: 비교 카드 2칸의 칸 머리(모바일에서만 보임) */
-.lng-table__mhead {
-    display: none;
-}
-
-.lng-table__mchip {
-    display: inline-flex;
-    align-items: center;
-    height: 20px;
-    padding: 0 var(--lng-space-8);
-    border-radius: var(--lng-radius-pill);
-    font-size: var(--lng-fs-label);
-    font-weight: var(--lng-fw-bold);
-    white-space: nowrap;
-}
-
-.lng-table__mchip--old {
-    background: var(--lng-line);
-    color: var(--lng-text-muted);
-}
-
-.lng-table__mchip--new {
-    background: var(--lng-yellow-500);
-    color: var(--lng-ink);
-}
-
-.lng-table__mname {
-    font-size: .8125rem;
-    font-weight: var(--lng-fw-bold);
-    color: var(--lng-ink);
-    white-space: nowrap;
 }
 
 /* 표: 이용자 유형 장식 이모지 */
@@ -3022,50 +2931,7 @@ body {
     }
 
     .lng-hero--article .lng-hero__inner {
-        padding: var(--lng-space-16) var(--lng-space-20) var(--lng-space-20);
-    }
-
-    .lng-hero--article .lng-breadcrumb {
-        margin-bottom: var(--lng-space-20);
-        font-size: .8125rem;
-    }
-
-    /* 헤더: 360px까지 'KB국민카드 홈' 링크 유지(시안 v2 모바일) */
-    .lng-header--article .lng-header__inner {
-        gap: var(--lng-space-12);
-        padding: 0 var(--lng-space-16);
-    }
-
-    .lng-header--article .lng-header__home {
-        display: flex;
-        padding: var(--lng-space-8) 2px;
-        font-size: .8125rem;
-        white-space: nowrap;
-    }
-
-    .lng-header--article .lng-header__menu {
-        width: 40px;
-        height: 40px;
-    }
-
-    .lng-header--article .lng-brand {
-        gap: var(--lng-space-6);
-    }
-
-    .lng-header--article .lng-brand__logo {
-        height: 18px;
-    }
-
-    /* 좌우 여백 20px */
-    .lng-container--article .lng-inner {
-        padding-right: var(--lng-space-20);
-        padding-left: var(--lng-space-20);
-    }
-
-    .lng-trust--article,
-    .lng-notice--article {
-        padding-right: var(--lng-space-20);
-        padding-left: var(--lng-space-20);
+        padding: var(--lng-space-16) var(--lng-space-16) var(--lng-space-20);
     }
 
     .lng-hero--article .lng-hero__title {
@@ -3213,7 +3079,6 @@ body {
         padding: var(--lng-space-10) var(--lng-space-14);
         border: 0;
         border-top: 1px solid var(--lng-line-soft);
-        font-size: var(--lng-fs-body-s);
         line-height: 1.55;
     }
 
@@ -3226,48 +3091,9 @@ body {
         content: attr(data-label);
     }
 
-    /* 표: 비교 카드 2칸(01 비교표): 속성 머리 + 좌우 2칸, 칩(기존/추가) + 방식명 */
-    :where(.lng-table--cmp) tr {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    :where(.lng-table--cmp tbody) th {
-        grid-column: 1 / -1;
-    }
-
-    :where(.lng-table--cmp) td {
-        padding: var(--lng-space-10) var(--lng-space-12);
-        line-height: 1.5;
-    }
-
-    :where(.lng-table--cmp) td + td {
-        border-left: 1px solid var(--lng-line-soft);
-    }
-
-    :where(.lng-table--cmp) td::before {
-        display: none;
-    }
-
-    .lng-table__row--stack {
-        grid-template-columns: 1fr;
-    }
-
-    :where(.lng-table__row--stack) td + td {
-        border-left: 0;
-    }
-
-    .lng-table__mhead {
-        display: flex;
-        align-items: center;
-        gap: var(--lng-space-6);
-        margin-bottom: var(--lng-space-6);
-    }
-
     /* 표: 지역별 세로 목록 */
     .lng-table--list {
         display: block;
-        border-top: 2px solid var(--lng-ink);
     }
 
     :where(.lng-table--list) thead {
@@ -3290,14 +3116,12 @@ body {
         padding: var(--lng-space-10) var(--lng-space-12);
         border: 0;
         background: #eaf1fc;
-        font-size: var(--lng-fs-body-s);
     }
 
     :where(.lng-table--list) td {
         padding: var(--lng-space-8) var(--lng-space-12);
         border: 0;
         border-top: 1px solid var(--lng-line-soft);
-        font-size: var(--lng-fs-body-s);
         font-variant-numeric: tabular-nums;
     }
 

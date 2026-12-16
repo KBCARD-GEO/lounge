@@ -15,6 +15,7 @@
 	<meta property="og:image" content="https://img1.kbcard.com/home_re/lounge/guide/kpass-modu-card-og.jpg">
 	<meta property="article:published_time" content="2026-11-13T00:00:00+09:00">
 	<link rel="canonical" href="https://card.kbcard.com/CMN/lounge/guide/kpass-modu-card.html">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 	<link rel="stylesheet" href="../css/lounge.css">
 	<!-- 개발 : 게시일 확정 시 article:published_time, 본문 <time>, JSON-LD datePublished를 같은 날짜로 갱신(현재 값은 작성 기준일 2026-11-13). dateModified는 마지막 수정일(2026-12-16) -->
 	<script type="application/ld+json">
@@ -116,7 +117,7 @@
 	<!-- wrap : s -->
 	<div id="wrap" class="lng">
 		<!-- 헤더 : s -->
-		<header id="header" class="lng-header lng-header--article">
+		<header id="header" class="lng-header">
 			<div class="lng-header__inner">
 				<!-- 개발 : 카드라운지 메인 오픈 시 href="/CMN/lounge/main.html" 추가 -->
 				<a class="lng-brand" aria-label="KB국민카드 카드라운지 홈">
@@ -132,8 +133,6 @@
 					</button>
 				</div>
 			</div>
-			<!-- 읽기 진행 바: 스크롤한 만큼 채움(../js/lounge.js) -->
-			<div class="lng-progress" aria-hidden="true"><span class="lng-progress__bar"></span></div>
 		</header>
 		<!-- 헤더 : e -->
 
@@ -167,9 +166,9 @@
 					<div class="lng-summary lng-summary--card">
 						<h2 class="lng-summary__title"><svg class="lng-summary__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="#4db383" stroke="#2e8a5f" stroke-width="1.4" stroke-linejoin="round"></path></svg>3줄 요약</h2>
 						<ul class="lng-summary__list lng-summary__list--check">
-							<li class="lng-summary__item"><svg class="lng-summary__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.3 4.6-5"></path></svg><span>모두의카드는 K-패스가 바뀐 대중교통비 환급 제도로, 월 15회 이상 이용하면 교통비의 20~53.3%<span class="lng-cond">(시차 출퇴근 시간 50~83.3%)</span> 또는 기준금액을 넘는 금액 전부 중 더 큰 금액을 자동으로 돌려줘요.</span></li>
-							<li class="lng-summary__item"><svg class="lng-summary__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.3 4.6-5"></path></svg><span>기존 K-패스 카드는 그대로 쓰면 되고, 처음이라면 전용 카드를 발급받아 K-패스 앱&middot;누리집에 등록하면 돼요.</span></li>
-							<li class="lng-summary__item"><svg class="lng-summary__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.3 4.6-5"></path></svg><span>KB국민 K-패스 카드 2종은 환급과 별도로 버스&middot;지하철 10% 혜택을 주고, 실적 구간 없이 전월 20만원(체크)&middot;30만원(신용)만 채우면 월 한도 혜택을 모두 받아요.</span></li>
+							<li class="lng-summary__item"><svg class="lng-summary__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"></path></svg><span>모두의카드는 K-패스가 바뀐 대중교통비 환급 제도로, 월 15회 이상 이용하면 교통비의 20~53.3%<span class="lng-cond">(시차 출퇴근 시간 50~83.3%)</span> 또는 기준금액을 넘는 금액 전부 중 더 큰 금액을 자동으로 돌려줘요.</span></li>
+							<li class="lng-summary__item"><svg class="lng-summary__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"></path></svg><span>기존 K-패스 카드는 그대로 쓰면 되고, 처음이라면 전용 카드를 발급받아 K-패스 앱&middot;누리집에 등록하면 돼요.</span></li>
+							<li class="lng-summary__item"><svg class="lng-summary__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"></path></svg><span>KB국민 K-패스 카드 2종은 환급과 별도로 버스&middot;지하철 10% 혜택을 주고, 실적 구간 없이 전월 20만원(체크)&middot;30만원(신용)만 채우면 월 한도 혜택을 모두 받아요.</span></li>
 						</ul>
 					</div>
 				</div>
@@ -208,7 +207,7 @@
 					<div class="lng-section__body">
 						<p class="lng-section__lead">모두의카드는 기존 K-패스의 <mark class="lng-mark">비율 환급</mark>에 <mark class="lng-mark">기준금액 초과분 전액 환급</mark>이 더해진 제도예요. 두 방식 중 환급액이 더 큰 쪽이 매달 자동 적용돼요.</p>
 						<div class="lng-table-wrap">
-							<table class="lng-table lng-table--card lng-table--cmp">
+							<table class="lng-table lng-table--card">
 								<caption class="lng-blind">기존 K-패스 방식과 모두의카드 방식 비교</caption>
 								<thead>
 									<tr>
@@ -220,23 +219,23 @@
 								<tbody>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row">환급 방식</th>
-										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--old">기존</span><span class="lng-table__mname">K-패스</span></span>이용금액의 일정 비율 환급</td>
-										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--new">추가</span><span class="lng-table__mname">모두의카드</span></span>기준금액을 넘는 금액 전액 환급</td>
+										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)">이용금액의 일정 비율 환급</td>
+										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)">기준금액을 넘는 금액 전액 환급</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row">환급 규모</th>
-										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--old">기존</span><span class="lng-table__mname">K-패스</span></span>이용금액의 20~53.3%*</td>
-										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--new">추가</span><span class="lng-table__mname">모두의카드</span></span>초과분 100%(최대한도 없음)</td>
+										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)">이용금액의 20~53.3%*</td>
+										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)">초과분 100%(최대한도 없음)</td>
 									</tr>
-									<tr class="lng-table__row--stack">
+									<tr>
 										<th class="lng-table__cell--middle" scope="row">적용 수단</th>
-										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--old">기존</span><span class="lng-table__mname">K-패스</span></span>모든 대중교통수단</td>
-										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--new">추가</span><span class="lng-table__mname">모두의카드</span></span>일반형: 1회 이용금액 3,000원 미만 수단<br>플러스형: 광역버스&middot;GTX 포함 모든 수단</td>
+										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)">모든 대중교통수단</td>
+										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)">일반형: 1회 이용금액 3,000원 미만 수단<br>플러스형: 광역버스&middot;GTX 포함 모든 수단</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row">유리한 경우</th>
-										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--old">기존</span><span class="lng-table__mname">K-패스</span></span>교통비가 적은 달</td>
-										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)"><span class="lng-table__mhead" aria-hidden="true"><span class="lng-table__mchip lng-table__mchip--new">추가</span><span class="lng-table__mname">모두의카드</span></span>교통비가 많은 달</td>
+										<td class="lng-table__cell--middle" data-label="K-패스 방식(정률제)">교통비가 적은 달</td>
+										<td class="lng-table__cell--middle" data-label="모두의카드 방식(정액제)">교통비가 많은 달</td>
 									</tr>
 								</tbody>
 							</table>
@@ -337,27 +336,27 @@
 								<tbody>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">🙋</span><span>일반 국민</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">20%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">62,000원</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">100,000원</td>
+										<td class="lng-table__cell--center">20%</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">62,000원</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">100,000원</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">👪</span><span>청년&middot;2자녀&middot;어르신</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">30%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">55,000원</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">90,000원</td>
+										<td class="lng-table__cell--center">30%</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">55,000원</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">90,000원</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">👨‍👩‍👧‍👦</span><span>3자녀 이상</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">50%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">45,000원</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">80,000원</td>
+										<td class="lng-table__cell--center">50%</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">45,000원</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">80,000원</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">🤝</span><span>저소득</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">53.3%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">45,000원</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--num lng-table__cell--tint">80,000원</td>
+										<td class="lng-table__cell--center">53.3%</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">45,000원</td>
+										<td class="lng-table__cell--center lng-table__cell--num lng-table__cell--tint">80,000원</td>
 									</tr>
 								</tbody>
 							</table>
@@ -453,23 +452,23 @@
 								<tbody>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">🙋</span><span>일반 국민</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">20%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--win">50%</td>
+										<td class="lng-table__cell--center">20%</td>
+										<td class="lng-table__cell--center lng-table__cell--win">50%</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">👪</span><span>청년&middot;2자녀&middot;어르신</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">30%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--win">60%</td>
+										<td class="lng-table__cell--center">30%</td>
+										<td class="lng-table__cell--center lng-table__cell--win">60%</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">👨‍👩‍👧‍👦</span><span>3자녀 이상</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">50%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--win">80%</td>
+										<td class="lng-table__cell--center">50%</td>
+										<td class="lng-table__cell--center lng-table__cell--win">80%</td>
 									</tr>
 									<tr>
 										<th class="lng-table__cell--middle" scope="row"><span class="lng-table__type"><span class="lng-table__emoji" aria-hidden="true">🤝</span><span>저소득</span></span></th>
-										<td class="lng-table__cell--middle lng-table__cell--center">53.3%</td>
-										<td class="lng-table__cell--middle lng-table__cell--center lng-table__cell--win">83.3%</td>
+										<td class="lng-table__cell--center">53.3%</td>
+										<td class="lng-table__cell--center lng-table__cell--win">83.3%</td>
 									</tr>
 								</tbody>
 							</table>
@@ -659,7 +658,7 @@
 							</dl>
 						</div>
 						<h3 class="lng-section__subtitle">KB국민 K-패스카드 혜택과 조건</h3>
-						<ul class="lng-list lng-list--dot">
+						<ul class="lng-list">
 							<li><b>대중교통 할인</b>: 버스&middot;지하철 10% 할인<span class="lng-cond lng-cond--block">(월 할인한도 5,000원, 전월 이용실적 30만원 이상)</span></li>
 							<li><b>생활서비스 할인</b>: 이동통신요금 자동납부(SK&middot;KT&middot;LG&middot;LiivM), 커피&middot;약국&middot;편의점&middot;패스트푸드 업종, 영화(CGV&middot;롯데시네마) 건당 10,000원 이상 이용 시 5% 할인<span class="lng-cond lng-cond--block">(월 할인한도 5,000원, 전월 이용실적 30만원 이상)</span></li>
 							<li><b>KB Pay 추가 할인</b>: 생활서비스 영역을 KB Pay로 결제 시 5% 추가 할인<span class="lng-cond lng-cond--block">(월 할인한도 5,000원, 전월 이용실적 30만원 이상)</span></li>
@@ -693,7 +692,7 @@
 							</dl>
 						</div>
 						<h3 class="lng-section__subtitle">KB국민 K-패스체크카드 혜택과 조건</h3>
-						<ul class="lng-list lng-list--dot">
+						<ul class="lng-list">
 							<li><b>대중교통 적립</b>: 버스&middot;지하철 10% 포인트리 적립<span class="lng-cond lng-cond--block">(월 적립한도 2,000점, 전월 이용실적 20만원 이상)</span></li>
 							<li><b>생활서비스 적립</b>: 이동통신요금 자동납부(SK&middot;KT&middot;LG&middot;LiivM), 커피&middot;약국&middot;편의점&middot;패스트푸드 업종, 영화(CGV&middot;롯데시네마) 건당 10,000원 이상 이용 시 1% 적립<span class="lng-cond lng-cond--block">(월 적립한도 4,000점, 전월 이용실적 20만원 이상)</span></li>
 							<li><b>KB Pay 추가 적립</b>: 생활서비스 영역을 KB Pay로 결제 시 1% 추가 적립<span class="lng-cond lng-cond--block">(월 적립한도 4,000점, 전월 이용실적 20만원 이상)</span></li>
