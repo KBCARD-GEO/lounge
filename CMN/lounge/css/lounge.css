@@ -3021,6 +3021,12 @@ body {
     }
 }
 
+/* 표: 모바일에서만 보이는 표 위 안내(핵심 수치 목록) */
+.lng-table__mnote,
+.lng-table__mcap {
+    display: none;
+}
+
 @media (max-width: 600px) {
     .lng-hero--article .lng-hero__visual {
         display: none;
@@ -3317,6 +3323,149 @@ body {
 
     .lng-table__cell--even {
         border-left: 1px solid var(--lng-line-soft);
+    }
+
+    /* 표: 핵심 수치 목록(쿠팡 01 적립 표). 영역 이름 왼쪽, 프로모션 적립률·월 적립한도 오른쪽, 적립률 구성·상품 서비스는 아래 줄 */
+    .lng-table__mnote {
+        display: flex;
+        align-items: baseline;
+        gap: var(--lng-space-8);
+        margin: 0 0 var(--lng-space-12);
+        font-size: var(--lng-fs-caption);
+        color: var(--lng-text-body);
+    }
+
+    .lng-table__mnote b {
+        color: var(--lng-ink);
+    }
+
+    .lng-table__mcap {
+        display: flex;
+        justify-content: space-between;
+        margin: 0 0 var(--lng-space-8);
+        padding: 0 2px;
+        font-size: var(--lng-fs-label);
+        font-weight: var(--lng-fw-bold);
+        color: var(--lng-text-muted);
+    }
+
+    .lng-table--rate {
+        display: block;
+    }
+
+    :where(.lng-table--rate) thead {
+        display: none;
+    }
+
+    :where(.lng-table--rate) tbody {
+        display: block;
+    }
+
+    :where(.lng-table--rate) tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "name rate" "name limit";
+        column-gap: var(--lng-space-12);
+        position: relative;
+        padding: var(--lng-space-14) 2px;
+        border-bottom: 1px solid var(--lng-line);
+    }
+
+    :where(.lng-table--rate) .lng-table__row--child {
+        padding-left: 28px;
+        border-bottom-style: dotted;
+    }
+
+    :where(.lng-table--rate) .lng-table__row--child-last {
+        border-bottom-style: solid;
+    }
+
+    .lng-table--rate .lng-table__cell {
+        display: block;
+        position: static;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: var(--lng-fs-body-s);
+        white-space: normal;
+    }
+
+    .lng-table--rate .lng-table__cell--note {
+        display: none;
+    }
+
+    .lng-table--rate th.lng-table__cell {
+        grid-area: name;
+        line-height: 1.4;
+    }
+
+    .lng-table--rate .lng-table__cell--tree::before {
+        display: none;
+    }
+
+    .lng-table--rate .lng-table__node {
+        top: 16px;
+        left: 2px;
+    }
+
+    .lng-table--rate .lng-table__child-sub {
+        margin-top: var(--lng-space-2);
+        font-size: .8125rem;
+    }
+
+    .lng-table--rate .lng-table__cell--promo {
+        display: contents;
+    }
+
+    .lng-table--rate .lng-table__cell--promo > b {
+        grid-area: rate;
+        justify-self: end;
+        font-size: 1.1875rem;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    .lng-table--rate .lng-table__cell--promo > .lng-table__sub-block {
+        grid-column: 1 / -1;
+        order: 1;
+        margin-top: var(--lng-space-6);
+        font-size: .8125rem;
+    }
+
+    /* 월 적립한도: 상위 행은 두 번째 줄, 하위 행(카페·편의점·해외)은 첫 번째 줄 */
+    .lng-table--rate tr:not(.lng-table__row--child) .lng-table__cell--promo > .lng-table__sub-block:nth-of-type(2),
+    .lng-table--rate .lng-table__row--child .lng-table__cell--promo > .lng-table__sub-block:nth-of-type(1) {
+        grid-area: limit;
+        justify-self: end;
+        margin-top: var(--lng-space-2);
+        font-size: var(--lng-fs-label);
+        font-weight: var(--lng-fw-bold);
+        color: #6b5b1e;
+        white-space: nowrap;
+    }
+
+    .lng-table--rate td[data-label] {
+        grid-column: 1 / -1;
+        order: 2;
+        margin-top: var(--lng-space-2);
+        font-size: .8125rem;
+        line-height: 1.5;
+        color: var(--lng-text-muted);
+    }
+
+    .lng-table--rate td[data-label]::before {
+        font-weight: var(--lng-fw-bold);
+        content: attr(data-label) " ";
+    }
+
+    .lng-table--rate td[data-label] .lng-table__sub-block {
+        display: inline;
+        margin: 0;
+        font-size: inherit;
+    }
+
+    .lng-table--rate td[data-label] .lng-table__sub-block::before {
+        content: " · ";
     }
 }
 

@@ -250,12 +250,15 @@
 						</ul>
 
 						<!-- 적립 영역 표 : s -->
-						<div class="lng-table-wrap lng-table-wrap--scroll">
-							<table class="lng-table">
+						<div class="lng-table-wrap">
+							<!-- 모바일(600px 이하)에서만 표시: 비고 열 대신 프로모션 기간, 목록 머리 -->
+							<p class="lng-table__mnote"><b>프로모션 기간</b>2026.11.01~2027.04.30</p>
+							<p class="lng-table__mcap" aria-hidden="true"><span>적립 영역</span><span>프로모션 적용 시</span></p>
+							<table class="lng-table lng-table--rate">
 								<caption class="lng-blind">쿠팡 와우카드 적립 영역별 상품 서비스와 프로모션 적립률, 월 적립한도</caption>
 								<thead>
 									<tr>
-										<th class="lng-table__cell--sticky lng-table__cell--center" scope="col">적립 영역</th>
+										<th class="lng-table__cell--center" scope="col">적립 영역</th>
 										<th class="lng-table__cell--center" scope="col">상품 서비스</th>
 										<th class="lng-table__cell--promo-head lng-table__cell--center" scope="col">상품 서비스 + <span class="lng-badge lng-badge--add lng-badge--inline">프로모션</span></th>
 										<th class="lng-table__cell--center" scope="col">비고</th>
@@ -263,45 +266,45 @@
 								</thead>
 								<tbody>
 									<tr>
-										<th class="lng-table__cell--sticky" scope="row">
+										<th class="lng-table__cell" scope="row">
 											<img src="../../../img1.kbcard.com/home_re/lounge/common/logo-coupang.png" alt="쿠팡" width="76" height="18">
 											<span class="lng-table__child-name">쿠팡&middot;쿠팡이츠&middot;쿠팡플레이</span>
 										</th>
-										<td>2% 적립<span class="lng-table__sub-block">월 적립한도 20,000원</span></td>
-										<td class="lng-table__cell--promo"><b>3.5% 적립</b><span class="lng-table__sub-block">상품 서비스 2% + 프로모션 1.5%</span><span class="lng-table__sub-block">월 적립한도 35,000원</span></td>
-										<td class="lng-table__cell--center lng-table__cell--middle" rowspan="5"><strong class="lng-table__note-title">프로모션 기간</strong><span class="lng-table__sub-block">2026.11.01~<br>2027.04.30</span></td>
+										<td class="lng-table__cell" data-label="상품 서비스">2% 적립<span class="lng-table__sub-block">월 적립한도 20,000원</span></td>
+										<td class="lng-table__cell lng-table__cell--promo"><b>3.5% 적립</b><span class="lng-table__sub-block">상품 서비스 2% + 프로모션 1.5%</span><span class="lng-table__sub-block">월 적립한도 35,000원</span></td>
+										<td class="lng-table__cell lng-table__cell--note lng-table__cell--center lng-table__cell--middle" rowspan="5"><strong class="lng-table__note-title">프로모션 기간</strong><span class="lng-table__sub-block">2026.11.01~<br>2027.04.30</span></td>
 									</tr>
 									<tr class="lng-table__row--parent">
-										<th class="lng-table__cell--sticky" scope="row">쿠팡 외 국내외 가맹점</th>
-										<td>0.2% 적립<span class="lng-table__sub-block">월 적립한도 2,000원</span></td>
-										<td class="lng-table__cell--promo"><b>1% 적립</b><span class="lng-table__sub-block">상품 서비스 0.2% + 프로모션 0.8%</span><span class="lng-table__sub-block">월 적립한도 10,000원</span></td>
+										<th class="lng-table__cell" scope="row">쿠팡 외 국내외 가맹점</th>
+										<td class="lng-table__cell" data-label="상품 서비스">0.2% 적립<span class="lng-table__sub-block">월 적립한도 2,000원</span></td>
+										<td class="lng-table__cell lng-table__cell--promo"><b>1% 적립</b><span class="lng-table__sub-block">상품 서비스 0.2% + 프로모션 0.8%</span><span class="lng-table__sub-block">월 적립한도 10,000원</span></td>
 									</tr>
 									<tr class="lng-table__row--child lng-table__row--child-first">
-										<th class="lng-table__cell--tree lng-table__cell--sticky" scope="row">
+										<th class="lng-table__cell lng-table__cell--tree" scope="row">
 											<span class="lng-table__node" aria-hidden="true"><svg class="lng-table__node-icon" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
 											<span class="lng-table__child-name">카페<span class="lng-table__tag-new">신설</span></span>
 											<span class="lng-table__child-sub">커피&middot;음료 업종</span>
 										</th>
-										<td>쿠팡 외 가맹점 적립 적용</td>
-										<td class="lng-table__cell--promo"><b>1% 추가 적립</b><span class="lng-table__sub-block">월 적립한도 10,000원</span><span class="lng-table__sub-block">매장&middot;KB Pay&middot;삼성페이 결제</span></td>
+										<td class="lng-table__cell" data-label="상품 서비스">쿠팡 외 가맹점 적립 적용</td>
+										<td class="lng-table__cell lng-table__cell--promo"><b>1% 추가 적립</b><span class="lng-table__sub-block">월 적립한도 10,000원</span><span class="lng-table__sub-block">매장&middot;KB Pay&middot;삼성페이 결제</span></td>
 									</tr>
 									<tr class="lng-table__row--child">
-										<th class="lng-table__cell--tree lng-table__cell--sticky" scope="row">
+										<th class="lng-table__cell lng-table__cell--tree" scope="row">
 											<span class="lng-table__node" aria-hidden="true"><svg class="lng-table__node-icon" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
 											<span class="lng-table__child-name">편의점</span>
 											<span class="lng-table__child-sub">GS25&middot;CU&middot;세븐일레븐&middot;이마트24</span>
 										</th>
-										<td>쿠팡 외 가맹점 적립 적용</td>
-										<td class="lng-table__cell--promo"><b>1% 추가 적립</b><span class="lng-table__sub-block">월 적립한도 10,000원</span><span class="lng-table__sub-block">매장&middot;KB Pay&middot;삼성페이 결제</span></td>
+										<td class="lng-table__cell" data-label="상품 서비스">쿠팡 외 가맹점 적립 적용</td>
+										<td class="lng-table__cell lng-table__cell--promo"><b>1% 추가 적립</b><span class="lng-table__sub-block">월 적립한도 10,000원</span><span class="lng-table__sub-block">매장&middot;KB Pay&middot;삼성페이 결제</span></td>
 									</tr>
 									<tr class="lng-table__row--child lng-table__row--child-last">
-										<th class="lng-table__cell--tree lng-table__cell--sticky" scope="row">
+										<th class="lng-table__cell lng-table__cell--tree" scope="row">
 											<span class="lng-table__node" aria-hidden="true"><svg class="lng-table__node-icon" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
 											<span class="lng-table__child-name">해외 가맹점<span class="lng-table__tag-new">신설</span></span>
 											<span class="lng-table__child-sub">온&middot;오프라인</span>
 										</th>
-										<td>쿠팡 외 가맹점 적립 적용</td>
-										<td class="lng-table__cell--promo lng-table__cell--promo-end"><b>1% 추가 적립</b><span class="lng-table__sub-block">월 적립한도 10,000원</span><span class="lng-table__sub-block">해외 승인 건</span></td>
+										<td class="lng-table__cell" data-label="상품 서비스">쿠팡 외 가맹점 적립 적용</td>
+										<td class="lng-table__cell lng-table__cell--promo lng-table__cell--promo-end"><b>1% 추가 적립</b><span class="lng-table__sub-block">월 적립한도 10,000원</span><span class="lng-table__sub-block">해외 승인 건</span></td>
 									</tr>
 								</tbody>
 							</table>
@@ -361,7 +364,7 @@
 					<div class="lng-section__body">
 						<p class="lng-section__lead">쿠팡 와우카드를 쿠팡 밖 일상 결제에도 쓰면, 아래 예시 기준 월 적립 쿠팡캐시가 1만 4,000원에서 <mark class="lng-mark">2만 2,000원</mark>으로 늘어나요. 적립한도를 모두 채우면 월 최대 7만 5,000원까지 받을 수 있어요.</p>
 						<div class="lng-table-wrap">
-							<table class="lng-table lng-table--fixed lng-table--fit">
+							<table class="lng-table lng-table--fixed lng-table--fit lng-table--fit-s">
 								<caption class="lng-blind">쿠팡 와우카드 월 이용금액별 적립 쿠팡캐시 계산 예시</caption>
 								<colgroup>
 									<col style="width:28%">
